@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Hacia la creación de un sistema de detección de decaimiento forestal en Andalucía</title>
+        <style>
+            h1{
+                font-size: 4rem;
+                color: black;
+                text-align: center;
+                margin-left: 0;
+                margin-right: 0;
+            }
+            h2{
+                font-size: 3rem;
+                color: black;
+                text-align: left;
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            h3{
+                font-size: 2rem;
+                color: black;
+                text-align: left;
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            p{
+                font-size: 1.5rem;
+                color: black;
+                text-align: justify;
+                line-height: 1.5;
+                text-indent: 2em; 
+                padding: 0;
+                padding-right: 0;
+                padding-top: 50px;
+                padding-bottom: 50px;
+            }
+
+            figure {
+                /* Elimina los márgenes predeterminados del navegador para un mejor control */
+                margin: 1em 0; 
+                /* Centra la imagen si es más pequeña que el contenedor */
+                text-align: center;
+            }
+            
+            figcaption {
+                /* Estilo sutil para diferenciar la leyenda del texto normal */
+                font-style: italic;
+                text-align: justify;
+                font-size: 1.2em;
+                /* Da un pequeño margen superior para separarla de la imagen */
+                margin-top: 5px; 
+                color: rgb(68, 68, 68);
+                padding: 50px;
+                margin-bottom: -50px;
+                margin-top: -50px;
+            }
+
+            .tab {
+            /* 'display: inline-block' permite que el span tenga ancho */
+            display: inline-block;
+            /* Definimos el ancho del "tabulador" */
+            width: 2em; 
+            /* Para que el span no tenga contenido visible */
+            height: 1px; 
+            }
+
+            .lista {
+                line-height: 1.5;
+                text-indent: 2em;
+                padding: 50px;
+                margin-top: -90px;
+                margin-bottom: -100px;
+                margin-left: 50px;
+                font-size: 1.5em;
+                text-align: justify;
+            }
+
+            .imagen {
+                vertical-align: middle;
+                width: 750px;
+                height: auto;
+            }
+
+            body {
+                background-color: #f8f9fa;
+            }
+
+            .fijo {
+                width: 900px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            #tabla-de-contenido ul {
+                list-style: none; /* Quita los puntos predeterminados */
+                padding-left: 0;
+                font-size: 2em;
+            }
+
+            #tabla-de-contenido ul ul {
+                /* Añade indentación para los subniveles (H2 y H3) */
+                padding-left: 20px; 
+                font-size: 1em;
+            }
+
+            #tabla-de-contenido ul ul ul {
+                /* Más indentación para los sub-subniveles (H3) */
+                padding-left: 40px; 
+                font-size: 0.8em;
+            }
+
+            #tabla-de-contenido a {
+                /* Estilo de enlace */
+                text-decoration: none;
+                color: #333;
+                display: block; /* Ocupa todo el ancho */
+                padding: 4px 0;
+                line-height: 1.8;
+                text-align: justify;
+            }
+
+            #tabla-de-contenido a:hover {
+                color: #007bff; /* Color al pasar el ratón */
+            }
+        </style>
+        <script type="text/javascript" 
+        src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+        </script>
+    </head>
+    <body>
+        <div class="fijo">
+            <nav id="tabla-de-contenido">
+                <h1>Índice de contenidos</h1>
+            </nav>
+
+            <h1>1. Resumen</h1>
+
+            <p>
+                El cambio climático y los cambios de uso del suelo están impactando negativamente 
+                en el estado de salud de los bosques en ciertos lugares del planeta, como es el caso de 
+                Andalucía, que ha venido experimentando procesos de decaimiento en las últimas décadas. 
+                Estos fenómenos suelen implicar mortalidades masivas en grandes áreas que pueden llegar 
+                en ocasiones a los centenares o miles de hectáreas. Estos eventos tienen implicaciones 
+                importantes en la conservación de las masas forestales, lo cual supone un reto, que este 
+                trabajo contempla una componente importante para abordarlo: la caracterización y 
+                seguimiento del proceso de decaimiento a escala de paisaje. <br>
+                <br><span class="tab"></span>
+                En este TFG se diseña una metodología para caracterizar los pinares de repoblación 
+                andaluces mediante teledetección, mediante el empleo de series temporales del Índice de 
+                Vegetación Diferencial Normalizado, que captura la funcionalidad de estos. Además del 
+                método en sí, los resultados de este trabajo aportan información relevante sobre el peso 
+                relativo del cambio climático y de los cambios de uso del suelo en el decaimiento. Hemos 
+                observado que la dinámica de los pinares a largo plazo implica una tendencia de aumento del 
+                NDVI, mientras que, sin embargo, a corto plazo (últimos 10 años) se observa una tendencia 
+                descendente en buena parte del territorio. Este cambio de tendencia puede deberse a 
+                cambios en el clima o a la competencia intraespecífica extrema a la que se ven expuestos. Por 
+                último, una análisis preliminar del efecto diferencial que tienen algunas variables ambientales 
+                (clima, relieve) en el cambio de la tendencia de NDVI por especies no ha arrojado resultados 
+                concluyentes. <br>
+                <br><span class="tab"></span>
+                En definitiva, este TFG contribuye con sus resultados a mejorar nuestra comprensión 
+                del funcionamiento de los pinares de repoblación y aporta una metodología para su 
+                seguimiento que es reproducible y escalable. Esto contribuirá potencialmente a mejorar la 
+                gestión de estas masas forestales. 
+            </p>
+
+            <h1>2. Introducción</h1>
+
+            <p>
+                Los bosques son ecosistemas, tanto los naturales como los artificiales, que se han visto 
+                claramente alterados debido a los incrementos en la población y economía global, y los 
+                cambios acontecidos en los patrones del uso del suelo asociados a estos incrementos. Por otro 
+                lado, todavía resulta menos evidente el impacto que el cambio climático está produciendo en 
+                ellos (Allen et al., 2010). <br>
+                <br><span class="tab"></span>
+                Actualmente, existen numerosas evidencias que señalan que el incremento en la 
+                concentración atmosférica de CO2, y el subsecuente aumento en las temperaturas alteran, y 
+                seguirán alterando a lo largo de las próximas décadas, los patrones de crecimiento, 
+                funcionamiento y distribución de las masas forestales, especialmente en regiones con climas 
+                más secos (Keenan et al., 2011; Linares & Camarero, 2012b, 2012a). Es evidente que los 
+                cambios en la producción de biomasa, así como en la distribución espacial de las principales 
+                especies arbóreas, tendrá impactos ecológicos, económicos y sociales (Allen et al., 2015; 
+                Anderegg et al., 2015).  <br>
+                <br>
+                Teniendo en cuenta los rápidos cambios que se están produciendo en las condiciones 
+                climáticas, se destaca como una necesidad imperiosa el comprender cómo estos cambios 
+                afectan a los patrones y procesos que rigen el funcionamiento de los ecosistemas. Todo ello, 
+                con el fin de poder dar respuestas y tomar acciones que permitan un manejo más sostenible 
+                y una restauración más efectiva de estos sistemas complejos (Hobbs et al., 2014; Perring et al., 
+                2015).  <br>
+                <br><span class="tab"></span>
+                Uno de los efectos más notorios del calentamiento global, en los ecosistemas 
+                terrestres, es el incremento en las muertes de árboles asociadas a las condiciones climáticas, 
+                particularmente las muertes producidas por una confluencia de condiciones de sequía más 
+                largas y de temperaturas más elevadas (Allen et al., 2010). <br>
+                <br>
+                Durante los periodos de sequía, las altas temperaturas pueden incrementar el riesgo 
+                de mortalidad y el estrés sufrido por los árboles (N. McDowell et al., 2008a), ya sea 
+                directamente, a través de impactos en la fisiología de las plantas (Adams et al., 2009), o 
+                indirectamente, al hacerlas más vulnerables frente a parásitos y patógenos (Weed et al., 
+                2013). <br>
+                <br><span class="tab"></span>
+                Así, para poder realizar un manejo más eficiente de estos ecosistemas, es crucial definir 
+                con precisión el estado de salud de los bosques. Los métodos tradicionales tienden a centrarse 
+                en estadísticas derivadas de las ratios de supervivencia y mortalidad de los árboles (Nowak 
+                et al., 1990; van Mantgem et al., 2009; Wyckoff & Clark, 2002). Su cálculo implica la realización 
+                de costosas campañas de campo (ej. Inventarios forestales).  <br>
+                <br><span class="tab"></span>
+                La teledetección es una herramienta que soslaya en buena medida las desventajas de 
+                los trabajos de campo. Su capacidad de capturar datos de un gran territorio supone una 
+                oportunidad para cuantificar estado de conservación de los bosques. A pesar de la 
+                disponibilidad tecnológica para monitorear de forma remota enormes superficies forestales 
+                (Asner, 2015; Hansen et al., 2013; Hansen & Loveland, 2012; Mascaro et al., 2014; N. G. 
+                McDowell et al., 2015), actualmente no existe un sistema de seguimiento universal que 
+                permita determinar, de forma comprensible y práctica, la salud de los bosques y la tendencia 
+                en la mortalidad de las masas forestales (Allen et al., 2010). Aunque disponemos de mucha 
+                información, aún no hemos construido métodos lo suficientemente robustos como para 
+                determinar de manera sistemática el estado de salud de los bosques. Esta afirmación se hace 
+                más evidente en ambientes altamente antropizados como los que hay en nuestro entorno. <br>
+                <br> <span class="tab"></span>
+                Este trabajo pretende contribuir en alguna medida al diseño de una metodología para 
+                cuantificar el estado de salud de un tipo de bosques muy común en Andalucía: los pinares de 
+                repoblación. Si bien nadie desde la Administración ambiental ha solicitado la elaboración de 
+                este método, su diseño sí responde a una necesidad urgente: en los últimos años han ocurrido 
+                varios episodios de mortalidades masivas en los pinares de repoblación andaluza. Esta 
+                circunstancia justifica la decisión de proponer un método sistemático que ayude a tomar 
+                decisiones sobre cómo manejar estas formaciones vegetales en el contexto de cambio global 
+                en el que nos encontramos.  <br>
+                <br><span class="tab"></span>
+                Esta metodología propone una manera de detectar eventos de decaimiento forestal 
+                basándose en el empleo de datos satelitales. Además, trata de ser concisa, sin dejar de lado 
+                la precisión, permitiendo detectar masas afectadas por decaimiento, y permitiendo 
+                paralelamente un mejor manejo de las mismas.
+            </p>
+
+            <h1>3. Objetivos</h1>
+
+            <p>
+                El objetivo principal de este trabajo es crear e implementar a modo de prototipo una 
+                metodología para el monitoreo de masas de pinares mediante herramientas SIG y 
+                teledetección. Se propone un método de seguimiento de la funcionalidad de las masas 
+                forestales susceptibles de sufrir decaimiento, de modo que se pueda llevar a cabo una gestión 
+                más eficiente de los recursos económicos. <br>
+                <br><span class="tab"></span>
+                Los objetivos específicos serían:
+                <ul class="lista">
+                    <li>Adquirir información detallada de la distribución de las masas de pinares de 
+                    repoblación de Andalucía, así como las especies de pinos que las constituyen.</li>
+                    <li>Analizar la evolución de la funcionalidad de los pinares de repoblación mediante el 
+                    empleo de indicadores de la producción primaria.</li>
+                    <li>Asociar las variables ambientales y topográficas que más incidencia poseen en la 
+                    vulnerabilidad intrínseca de cada especie. </li>
+                </ul>
+            </p>
+
+            <h1>4. Materiales y métodos</h1>
+
+            <h2>4.1. Área de estudio</h2>
+
+            <p>
+                Nuestra área de estudio se corresponde con la Comunidad Autónoma de Andalucía, 
+                que se encuentra ubicada en el sector meridional de España. De hecho, su localización se halla 
+                entre 36º 00’ 04’’ (extremos sur) y 38º 43’ 48’’ (extremo norte) de latitud norte, y entre 7º 31’ 
+                17’’ (extremo oeste) y 1º 37’ 34’’ (extremo este) de longitud oeste (López Ontiveros, 2003). 
+                Esto la constituye como la región más meridional de la península ibérica, así como también 
+                representa el sector más meridional de Europa continental (Palomeque & Plaza, 2019).<br>
+                <br><span class="tab"></span> 
+                Andalucía comprende una superficie de 87607 km2, siendo de este modo la segunda 
+                Comunidad Autónoma con mayor extensión de España. De esta superficie total, 656.601,09 
+                hectáreas corresponden a masas de pinares de las cuales 90.649,52 ha corresponden a pinares 
+                autóctonos y pinsapares, mientras que las restantes 565.951,57 ha corresponden a pinares de 
+                repoblación (Consejería de Sostenibilidad, Medio Ambiente y Economía Azul. Junta de 
+                Andalucía, s. f.) (Ilustración 1).
+            </p>
+
+            <figure>
+                    <img 
+                    src="Rplot01.png"
+                    class="imagen"
+                    alt="Porcentaje de superficie ocupado por cada especie"
+                    >
+                    <figcaption>
+                        Ilustración 1: Porcentaje de superficie del área de estudio ocupada por cada una de las especies de pino. En el de abscisas 
+                        se representa la especie de pino; en el eje de ordenadas la superficie en hectáreas. Elaboración propia generada mediante 
+                        R a partir del mapa de distribución de pinos.
+                    </figcaption>
+            </figure>
+
+            <p>
+                <br><span class="tab"></span>
+                En general, el clima con mayor peso en esta área es el mediterráneo, con inviernos 
+                fríos y lluviosos y veranos secos y calurosos (Gómez-Zotano et al., 2015), los cuales tienen una 
+                incidencia directa sobre el tipo de vegetación que se desarrolla. Sin embargo, a escala regional 
+                pueden apreciarse importantes variaciones regionales, debidas principalmente a la orografía, 
+                pasando de costas con inviernos suaves y ecosistemas termófilos, hasta las cumbres de Sierra 
+                Nevada (3482 ms. n. m.) con matorral de alta montaña y bosques de pinos (Marañón et al., 
+                2012).<br>
+                <br><span class="tab"></span>
+                Un factor que afecta directamente a la distribución de ecosistemas, y, por ende, la de 
+                las especies que contienen, es la precipitación (Ilustración 2). En nuestro área de estudio, la 
+                precipitación anual acumulada varía desde los 300 mm en las zonas semiáridas del Sureste, 
+                hasta los 1200 mm de las zonas subhúmedas de Cádiz y Huelva (Marañón et al., 2012).
+            </p>
+
+            <figure>
+                    <img 
+                    src="grafico_p.png"
+                    class="imagen"
+                    alt="Tendencia de las precipitaciones en Andalucía"
+                    >
+                    <figcaption>
+                        Ilustración 2: Evolución de la precipitación anual acumulada en Andalucía a lo largo del periodo que abarca desde 1951
+                        hasta 2024. Elaboración propia generada mediante R a partir de las capas disponibles en la REDIAM.
+                    </figcaption>
+            </figure>
+
+            <p>
+                Otro factor clave es la temperatura (Ilustración 3), que, en general, en Andalucía, los 
+                valores medios anuales de temperatura máxima superan los 22 ºC (AEMET, 2011).
+            </p>
+
+            <figure>
+                    <img 
+                    src="Rplot.png"
+                    class="imagen"
+                    alt="Tendencia de la temperatura en Andalucía"
+                    >
+                    <figcaption>
+                        Ilustración 3: Evolución de la temperatura máxima diaria en Andalucía a lo largo del periodo que abarca desde 1951 hasta
+                        2024. Elaboración propia generada mediante R a partir de las capas disponibles en la REDIAM.
+                    </figcaption>
+            </figure>
+
+            <p>
+                Debido a estas condiciones climáticas, las masas forestales se extienden en su mayoría 
+                por Sierra Morena, donde predominan las quercíneas, y las cordilleras Béticas, donde se da 
+                predominio de coníferas (Martínez et al., 2011) (Ilustración 4).
+            </p>
+
+            <figure>
+                    <img 
+                    src="area_estudio_5_1.png"
+                    class="imagen"
+                    alt="Mapa del área de estudio"
+                    >
+                    <figcaption>
+                        Ilustración 4: Mapa que muestra el área de distribución de las distintas especies de pinos (es decir, nuestra área de estudio)
+                        superpuestas a los espacios naturales protegidos de Andalucía. Elaboración propia generada mediante R a partir del mapa
+                        de distribución de especies, y el mapa de EENNPP de Andalucía facilitado por la REDIAM.
+                    </figcaption>
+            </figure>
+
+            <h2>4.2. Procesamiento de los datos</h2>
+
+            <p>
+                Una vez escogida nuestra zona de estudio, el siguiente paso fue escoger y procesar las
+                variables que emplearemos en nuestro análisis de la dinámica y tendencia de las masas de
+                pinares (Ilustración 5).<br>
+                <br><span class="tab"></span>
+                Para poder realizar el análisis de la tendencia del estado fitosanitario de las masas, fue
+                necesario, en primer lugar, normalizar las capas de las variables a emplear, de modo que todas
+                posean la misma resolución, Sistema de Referencia de Coordenadas (SRC en adelante) y
+                extensión.<br>
+                <br><span class="tab"></span>
+                La variable empleada para medir y monitorear el estado fitosanitario de las masas fue
+                obtenida de una plataforma que emplea como SRC el EPSG:4326. Por tanto, para no llevar a
+                cabo reproyecciones innecesarias y, de este modo, evitar errores de remuestreo, el SRC
+                escogido fue el EPSG:4326.
+            </p>
+
+            <figure>
+                    <img 
+                    src="Diagrama de flujo procesamiento.drawio.png"
+                    class="imagen"
+                    alt="Flujo del procesamiento de los datos"
+                    >
+                    <figcaption>
+                        Ilustración 5: Diagrama de flujo del apartado de Procesamiento de los datos. Elaboración propia generada mediante
+                        draw.io.
+                    </figcaption>
+            </figure>
+
+            <h3>4.2.1. Mapa de distribuciónde especies de pinos</h3>
+
+            <p>
+                El primer paso para caracterizar el funcionamiento de los pinares de repoblación es
+                disponer de un mapa que muestre su distribución. Este mapa fue obtenido a partir del mapa
+                de vegetación que ofrece de forma abierta la Junta de Andalucía a través de su portal
+                ambiental, la REDIAM (Red de Información Ambiental de Andalucía). En su portal de descargas
+                se encuentra el mapa de vegetación con escala 1:10000. <br>
+                <br><span class="tab"></span>
+                Este mapa fue elaborado a partir de técnicas de fotointerpretación obteniendo la
+                composición de especies en polígonos homogéneos (“Especie arbórea dominante 1”, “Especie
+                arbórea dominante 2”, etc.) se obtuvo a partir de la fotointerpretación de una o varias
+                personas, que analizaban fotografías aéreas en infrarrojo falso color a escala 1:20000, y
+                determinaban las especies presentes en cada uno (Junta de Andalucía, 2006). Por tanto, es
+                crucial reconocer cierto error de base de los resultados (la del mapa de vegetación), así como
+                el sesgo introducido por esta subjetividad del “ojo experto”. <br>
+                <br><span class="tab"></span>
+                Además, también hay que tener en cuenta que este mapa posee cierta antigüedad (en 
+                torno a 2010), por lo que algunos eventos de incendios forestales que han acontecido a lo 
+                largo de este periodo pueden no verse reflejados en el mismo. Para subsanar este defecto, al 
+                menos parcialmente, se ha realizado un recorte con un mapa de incendios (también 
+                disponible en el centro de descargas de la REDIAM), de modo se excluyan estas zonas de 
+                nuestra área de estudio. La capa de incendios abarca periodo comprendido entre 2008 y 2024. <br>
+                <br><span class="tab"></span> 
+                Ambos mapas son de tipo vectorial, para poder representar de forma más fiel la 
+                delimitación de las áreas, tanto las vegetales como las afectadas por incendios.  <br>
+                <br><span class="tab"></span> 
+                A la capa de incendios fue necesario practicarle una serie de correcciones geométricas 
+                a fin de evitar errores en operaciones futuras, pues esta contenía algunas inconsistencias, 
+                como son el solape entre polígonos, o la autointersección de algunos de ellos. Para corregir 
+                estos errores bastó con emplear algunas de las funciones incluidas en la librería del paquete 
+                sf (Pebesma, 2018). Esta misma librería fue empleada para realizar el filtrado de la capa de 
+                vegetación y posterior agrupación de los polígonos por especie. <br>
+                <br><span class="tab"></span>
+                Además de esta, también se emplearon para el filtrado y la agrupación las librerías 
+                dplyr (Wickham et al., 2025), terra (Hijmans et al., 2025) y stringr (Wickham H, 2023). <br>
+                <br><span class="tab"></span>
+                Para generar la capa de especies de pinos, se seleccionaron los elementos de la 
+                columna de especie dominante que presentaran alguna coincidencia con los patrones “pinus”, 
+                “p.” o “pin”. A continuación, se cambió el nombre de esta columna a “especie” en la tabla de 
+                atributos de la y seleccionamos las columnas de “especie” y la de “geometría” (que contiene 
+                la representación de los polígonos), de modo que nos asegurásemos que la capa final tan solo 
+                contuviese la información esencialmente necesaria para nuestro estudio. <br>
+                <br><span class="tab"></span>
+                La capa resultante contenía algunas especies que se subdividían en variedades. Como 
+                nuestro análisis se hizo sobre las distintas especies presentes en nuestro área de estudio, estas 
+                variedades fueron agrupadas en función de la especie. <br>
+                <br><span class="tab"></span>
+                Por último, como el estudio de la tendencia de las masas de pinares se lleva a cabo 
+                mediante el empleo de capas ráster, fue necesario convertir (rasterizar) nuestra capa 
+                (vectorial) de polígonos de pinos a este formato. Esto supone transformar los polígonos en 
+                píxeles que se aproximan a la forma de estos (Ilustración 6). <br>
+                <br><span class="tab"></span>
+                El objetivo de este paso es poder asociar los píxeles en los que haya presencia de 
+                alguna especie de pino, con píxeles del parámetro que emplearemos para diagnosticar el 
+                estado de las masas de pinos. Como plantilla empleamos una de las capas ráster del parámetro 
+                de funcionalidad. 
+            </p>
+
+            <figure>
+                    <img 
+                    src="raster_vectorial.png"
+                    class="imagen"
+                    alt="Rasterización de la capa de dsitribución de pinos"
+                    >
+                    <figcaption>
+                        Ilustración 6: Mapas de distribución de pinos. A la izquierda se muestra en formato vectorial; en la derecha se muestra en 
+                        formato ráster. Elaboración propia generada mediante QGIS a partir de las capas de distribución de pinos.
+                    </figcaption>
+            </figure>
+
+            <h3>4.2.2. Variables climáticas</h3>
+
+            <p>
+                El clima es un factor abiótico relevante para explicar el funcionamiento de los pinares 
+                de repoblación. Su espacialización es compleja e implica disponer de datos fiables sobre 
+                estaciones meteorológicas distribuidas por el territorio. Las variables climáticas que hemos 
+                escogido son la temperatura y la precipitación, pues estas poseen una mayor influencia sobre 
+                el estado fitosanitario y el desarrollo de los pinos al intensificar las condiciones de aridez y, 
+                por tanto, aumentar el estrés hídrico que estos sufren (Salazar-Tortosa et al., 2018). <br>
+                <br><span class="tab"></span>
+                Las plantas terrestres requieren de un transporte eficaz de agua desde el suelo hasta 
+                las raíces, en una cantidad tal que les permita llevar a cabo correctamente la transpiración, 
+                mecanismo básico que sostiene el transporte de nutrientes y el intercambio gaseoso (Tyree & 
+                Zimmermann, 2002). En los árboles, el xilema (tejido conductivo) provee de agua a toda la planta para que lleve a cabo sus funciones vitales, lo que incluye la fotosíntesis, crecimiento y 
+                reproducción (Choat et al., 2018). 
+            </p>
+
+            <figure>
+                    <img 
+                    src="Cavitacion.jpg"
+                    class="imagen"
+                    alt="Fases de respuesta de las plantas frente a la sequía"
+                    >
+                    <figcaption>
+                        Ilustración 7: Gráfico que muestras las fases repuesta de las plantas frente a la sequía. Producto obtenido de: Choat, B., Brodribb, T. J., Brodersen, C. R., Duursma, R. A., López, R., & Medlyn, B. E. (2018). Triggers of tree mortality under drought. Nature, 558(7711), 531-539. https://doi.org/10.1038/s41586-018-0240-x. 
+                    </figcaption>
+            </figure>
+
+            <p>
+                Se ha comprobado cómo los daños producidos a este tejido, como consecuencia del 
+                estrés hídrico que sufren los individuos, son un mecanismo clave en la muerte de estos (Adams 
+                et al., 2017; Kursar et al., 2009; N. McDowell et al., 2008b). Durante los episodios de sequía 
+                severa, se produce un mecanismo denominado cavitación en el interior de las células del 
+                xilema, lo provoca el cambio de fase del agua de líquida a gaseosa, formando burbujas de gas 
+                que, al acumularse, acaban generando embolias (Ilustración 7). Esto puede bloquear las 
+                células del xilema, impidiendo un correcto transporte hidráulico a lo largo de la planta (Huang 
+                et al., 2019). Este proceso de embolia ha sido asociado fuertemente a episodios de muerte 
+                masiva de masas forestales que se encuentran bajo condiciones extremas de sequía. <br>
+                <br><span class="tab"></span>
+                Aun así, la tolerancia y resistencia a estos mecanismos difiere entre especies debido a 
+                diferencias en la transpiración y adaptación hidráulica (Engelbrecht & Kursar, 2003). Por tanto, 
+                se prevé un mayor impacto en las especies de pino de mayor altitud, al encontrarse estas peor 
+                adaptadas a las, cada vez más acuciantes, condiciones de sequía (Matías et al., 2017). <br>
+                <br><span class="tab"></span>
+                Ambas variables son las que propician las condiciones de sequía, que cada vez se están 
+                viendo más acentuadas a causa del cambio climático, intensificándose con el paso de los años 
+                tanto en su duración como en su magnitud e intensidad. Se prevé que el aumento de estas 
+                variables conducirá a un aumento del déficit de presión de vapor de agua atmosférico y, por 
+                ende, a un consecuente aumento del estrés hídrico que sufrirán las plantas (Stocker et al., 
+                2013). <br>
+                <br><span class="tab"></span>
+                Estas capas, ambas de tipo ráster, fueron obtenidas de nuevo desde el centro de 
+                descargas del portal ambiental de Andalucía. <br>
+                <br><span class="tab"></span>
+                A pesar de que temperaturas extremadamente bajas también pueden producir 
+                cavitación, estas condiciones no suelen darse en el territorio andaluz y, si se presentan, es en 
+                una magnitud y extensión despreciables en comparación a las altas temperaturas típicas del 
+                clima mediterráneo. <br>
+                <br><span class="tab"></span>
+                Para representar la temperatura escogimos como variable la temperatura máxima 
+                diaria media, pues es esta la que provoca, en casos extremos, la cavitación y deterioro del 
+                estado fitosanitario de las masas de pinares. Como inicio del periodo que escogimos para 
+                construir la media fue el año 1984, que es el año de inicio de la principal serie temporal de 
+                datos que manejaremos. Como último año escogimos el 2024, pues este es el último año que 
+                abarca la serie temporal de nuestro parámetro de funcionalidad. <br>
+                <br><span class="tab"></span> 
+                Para la precipitación escogimos la precipitación anual acumulada. Esta determina la 
+                disponibilidad de agua que tuvieron las masas de pinares, resultando su disponibilidad un 
+                factor clave para la supervivencia de los pinares. En este caso, el periodo escogido para 
+                construir la media anual de esta variable fue el mismo que el de la temperatura (1984-2024). <br>
+                <br><span class="tab"></span>
+                El primer paso del procesamiento de las capas ráster de ambas variables fue el 
+                apilamiento de todas las capas individuales en una capa ráster multibanda. A continuación, 
+                calculamos la tendencia en los valores de cada una de las capas, de modo que el resultado es un parámetro que indica cómo ha evolucionado los valores, tanto de precipitación como de 
+                temperatura, a lo largo de la serie temporal. <br>
+                <br><span class="tab"></span>
+                El segundo paso fue su reproyección al mismo SRC de la capa de distribución de pinos 
+                (EPSG:4326). Y, por último, remuestreamos las capas al mismo tamaño de celda que el ráster 
+                de distribución de pinos. Para ello, de nuevo, empleamos como plantilla una de las capas 
+                ráster del parámetro de funcionalidad. 
+            </p>
+
+            <h3>4.2.3. Variables y modelos del relieve</h3>
+
+            <p>
+                Las variables climáticas descritas en el apartado anterior dan información relevante 
+                sobre el contexto abiótico a escala de paisaje o regional. Sin embargo, en muchas ocasiones 
+                el funcionamiento de los ecosistemas está condicionado por variables microtopográficas. Para 
+                incorporar esta componente al análisis se suelen usar variables relacionadas con la topografía 
+                o el relieve. Como variables del relieve se tomaron el Modelo Digital de Elevaciones (MDE en 
+                adelante), el Índice de Humedad Topográfica (TWI por sus siglas en inglés; nos referiremos a 
+                él por su abreviatura en adelante) y la radiación solar directa. <br>
+                <br><span class="tab"></span>
+                El MDE representa la altitud de un punto con respecto al nivel del mar, lo que acaba 
+                afectando al resto de las variables climáticas a escala local (temperatura, precipitación, etc.). 
+                Este fue calculado mediante el empleo de Google Earth Engine, que, en nuestro caso, actúo 
+                de intermediario para generar el MDE del área de estudio a partir de la colección de datos de 
+                la Misión Topográfica con Radar del Transbordador o STRM por sus siglas en inglés (Farr et al., 
+                2007). El MDE resultante tuvo una resolución de 30 metros (aproximadamente 1 
+                arcosegundo). A partir del MDE pudimos calcular el TWI. <br>
+                <br><span class="tab"></span>
+                El TWI mide, a partir de la pendiente topográfica, la humedad potencial que puede 
+                tener un punto concreto del relieve (Ilustración 8). Esto resulta de gran utilidad a la hora de 
+                predecir la idoneidad de un área para albergar especies vegetales, pues estas dependen en 
+                gran medida para su supervivencia de la disponibilidad de agua en el suelo. Es un indicativo 
+                del estrés hídrico que puede llegar a sufrir los individuos ubicados en zonas donde la humedad 
+                del suelo tiende a ser baja, como consecuencia de las características del relieve. <br>
+                <br><span class="tab"></span>
+                Conocer este parámetro es clave, ya que gran parte de las masas de coníferas de 
+                Andalucía, las cuales son especialmente susceptibles a sufrir decaimiento (Linares et al., 
+                2009), se localizan sobre suelos con escasa retención de agua (Vanderlinden et al., 2005). <br>
+                <br><span class="tab"></span>
+                Este se calcula teniendo en cuenta, tanto la ya mencionada pendiente topográfica, 
+                como el área total de captación, que no es más que el área total de superficie que se encuentra 
+                pendiente arriba con respecto a dicho punto (Kopecký et al., 2021). Esto es así, pues 
+                suponemos que el agua de toda ese área acaba llegando por escorrentía hasta una celda 
+                determinada, por lo que acaba recogiendo la escorrentía proveniente del área que se 
+                encuentra por encima de su cota.
+            </p>
+
+            <figure>
+                    <img 
+                    src="TWI.jpg"
+                    class="imagen"
+                    alt="Cálculo del TWI"
+                    >
+                    <figcaption>
+                        Ilustración 8: Diagrama de flujo que muestra los pasos y elementos requeridos para el cálculo del TWI. Fuente: Kopecký, 
+                        M., Macek, M., & Wild, J. (2021). Topographic Wetness Index calculation guidelines based on measured soil moisture and 
+                        plant 
+                        composition. 
+                        Science 
+                        https://doi.org/10.1016/j.scitotenv.2020.143785. 
+                    </figcaption>
+            </figure>
+
+            <p>
+                La fórmula para calcular el TWI es, por tanto, la siguiente: 
+
+                $$\text{TWI} = \ln \left( \frac{\left( \frac{\text{TCA}}{\text{FW}} \right)}{\tan(S)}\right)$$
+
+                Siendo TCA el área total de captación, FW la anchura de la celda y S la pendiente de la 
+                celda. El término TCA entre FW da el área de captación específica de la celda. FW es 
+                equivalente a la resolución del ráster, es decir, que indica la anchura de las celdas. <br>
+                <br><span class="tab"></span>
+                Resulta una buena práctica añadir un valor muy pequeño al término de la pendiente, 
+                de modo que se evita la división por 0. En su defecto, deberían de retirarse las celdas con 
+                pendiente igual a 0. De este modo, la formula quedaría tal que: 
+                
+                $$\text{TWI} = \ln \left( \frac{\left( \frac{\text{TCA}}{\text{FW}} \right)}{\tan(S) + 0.001}\right)$$                
+
+                Valores más elevados de TWI indican una humedad potencial mayor en un punto 
+                concreto del terreno. <br>
+                <br><span class="tab"></span>
+                Los algoritmos empleados pertenecen a la librería System for Automated Geoscientific 
+                Analyses (Conrad et al., 2015) o SAGA, por sus siglas en inglés. <br>
+                <br><span class="tab"></span>
+                Para acceder a los algoritmos de esta librería directamente desde el entorno de R, se 
+                empleó el paquete qgisprocess (Dunnington et al., 2023). Este permite el acceso a la caja de 
+                herramientas de QGIS (QGIS Development Team, 2025) desde R. <br>
+                <br><span class="tab"></span>
+                Calculando estas variables y, posteriormente, empleando la función arriba 
+                mencionada, se calcula el TWI para cada uno de los píxeles de Andalucía. Una vez calculado, 
+                se reproyecta al SRC EPSG:4326. No es necesario remuestrearlo, pues, al proceder 
+                directamente del MDE, posee su misma resolución espacial, que coincide con la resolución 
+                objetivo (la de la capa de distribución de pinos). <br>
+                <br><span class="tab"></span>
+                Otra de las variables del relieve que tuvimos en cuenta fue la radiación solar incidente 
+                (insolación), cuyo ráster se representa con unidades de vatio hora por metro cuadrado 
+                ($Wh/m_2$). Corresponde a la energía en forma de radiación electromagnética, generada por el 
+                Sol, que incide sobre la superficie terrestre. La radiación solar entrante es interceptada por 
+                distintas entidades y, en función de su naturaleza de la intercepción, se puede clasificar en 
+                radiación directa, radiación difusa y radiación reflejada. <br>
+                <br><span class="tab"></span>
+                Una vez descargada la capa ráster, el tratamiento que se le dio fue muy similar al de 
+                las capas ráster de las variables climáticas (temperatura y precipitación). Primero, se 
+                reproyectó al SRC EPSG:4326. Esta capa posee una resolución espacial de 10 metros, por lo 
+                que la remuestreamos a 30 metros.
+            </p>
+
+            <h2>4.3. Obtención de datos mediante teledetección</h2>
+
+            <h3>4.3.1. Parametrización de la funcionalidad: NDVI</h3>
+
+            <p>
+                En las últimas décadas se ha venido experimentando un auge en el empleo del análisis 
+                de imágenes de satélite enfocado, tanto en la detección de masas de vegetación, como en el 
+                monitoreo de su estado fitosanitario (Sellers et al., 1992). En este sentido existen muchos 
+                parámetros que pueden emplearse para inferir información del estado de la vegetación, y uno 
+                de los principales son los índices de vegetación (Olaya 2009). <br>
+                <br><span class="tab"></span>
+                Los índices espectrales de vegetación distinguen la vegetación del resto de la cubierta 
+                a partir de la combinación de bandas que difieren en su comportamiento radiativo. La 
+                diferencia en dicho comportamiento se basa en como interactúan determinadas longitudes 
+                de onda con la planta. <br>
+                <br><span class="tab"></span> 
+                Dentro del campo del análisis y monitoreo de las masas forestales es muy empleado el 
+                Normalized Difference Vegetation Index (NDVI de ahora en adelante), el cual fue propuesto 
+                por primera vez por Rouse et al. (1974). Este se basa en la diferencia normalizada de la 
+                reflectancia de las bandas del rojo (R) y el infrarrojo cercano (NIR), y su rango de valores está 
+                comprendido entre - 1 y 1. <br>
+                <br><span class="tab"></span>
+                Este índice de vegetación ha venido siendo empleado profusamente para el análisis de 
+                series temporales y, por ende, para el monitoreo del estado fitosanitario de las masas 
+                forestales (Hernández, 2022). <br>
+                <br><span class="tab"></span>
+                La selección de las longitudes de onda del espectro de radiación electromagnética no 
+                es casual (Ilustración 9): dentro del rango del espectro visible, la radiación electromagnética 
+                con longitud de onda comprendida en el rango de los 600-700 nm (aunque, en general, la que 
+                va desde los 400 a los 700 nm) es absorbida (por las clorofilas) y  empleada por las plantas 
+                durante el proceso fotosintético para romper los enlaces de las moléculas de agua; fuera del 
+                rango visible (l > 700 nm), las radiaciones de menor frecuencia (o mayor longitud de onda) no 
+                son útiles en la fotosíntesis, llegando incluso a resultar perjudiciales para la planta (su 
+                absorción tan solo aumentaría la temperatura de la planta, provocándole daños). 
+            </p>
+
+            <figure>
+                    <img 
+                    src="Absorción de las clorofilas.jpg"
+                    class="imagen"
+                    alt="Espectro de absorción de las clorofilas"
+                    >
+                    <figcaption>
+                        Ilustración 9: Gráfico del espectro solar y su relación con el espectro de absorción 
+                        de la clorofila. Fuente: Taiz, Møller, Murphy, & Zeiger. (s. f.). Plant Physiology and 
+                        Development, 6e, pg. 173.  
+                    </figcaption>
+            </figure>
+
+            <p>
+                Por tanto, las cubiertas vegetales presentan una gran absorción en el rango de 
+                longitudes de onda comprendido entre los 600 y los 700 nm, que es resultado de la transición 
+                energética en las clorofilas, y una escasa o nula absorción en longitudes de onda mayores a 
+                los 700 nm. En las longitudes de onda en las que se produce absorción por encima de los 700 
+                nm (970, 1200, 1400, 1940 nm) son debidas a los enlaces O-H del agua y otros compuestos 
+                (Curran, 1989). <br>
+                <br><span class="tab"></span>  
+                Resumiendo, las plantas presentan una baja reflectancia en la banda del rojo, mientras 
+                que, por el contrario, presentan una elevada reflectancia en las longitudes de onda 
+                correspondientes al infrarrojo cercano. <br>
+                <br><span class="tab"></span>
+                Al depender la absorción en el rango del rojo de la biología de la planta, la reflectancia 
+                de esta banda, es decir, la radiación captada por el sensor, varía en función de parámetros 
+                como el contenido de agua, estado fitosanitario o la capacidad fotosintética de la misma. Esto 
+                es lo que le brinda una gran utilidad a este tipo de índices, al poder relacionarlos directamente 
+                con la funcionalidad y estado de la planta. Por supuesto, este comportamiento en la banda del rojo es característico para cada estado de la planta, variando también incluso en función 
+                de la especie. <br>
+                <br><span class="tab"></span>
+                Los individuos con mejor salud y, por ende, con mayor actividad fotosintética, 
+                presentarán una mayor absorción en el rojo. Por el contrario, los que posean una menor 
+                actividad fotosintética presentarán una menor absorción en el rojo (Ilustración 10). 
+            </p>
+
+            <figure>
+                    <img 
+                    src="Firmas espectrales.jpg"
+                    class="imagen"
+                    alt="Firmas espectrales de distintas superficies"
+                    >
+                    <figcaption>
+                        Ilustración 10: Gráfico que refleja el comportamiento reflectivo (firmas espectrales) de diferentes superficies. Fuente: 
+                        Olaya, V. (2009). Sistemas de Información Geográfica. Cuadernos internacionales de tecnología para el desarrollo humano, 
+                        8, 15; pg. 367.   
+                    </figcaption>
+            </figure>
+
+            <p>
+                De este modo, las plantas sanas presentarán valores de NDVI cercanos a 1, puesto que 
+                la diferencia entre la banda del R y la del NIR será mayor. En el caso contrario, la absorción en 
+                la banda del R será menor y por tanto la diferencia será menor, dando de este modo valores 
+                más cercanos al 0. <br>
+                <br><span class="tab"></span>
+                Los valores negativos (NDVI < 0) se suelen alcanzar con superficies artificiales de 
+                concreto o asfalto, nubes, debido a su alta reflectancia, o cuerpos de agua, puesto que esta 
+                absorbe por igual la radiación perteneciente a las bandas del R y el NIR. <br>
+                <br><span class="tab"></span>
+                La ecuación que lo describe es:
+
+                $$\text{NDVI} = \frac{\text{NIR} - \text{R}}{\text{NIR} + \text{R}} \in \left[ -1, 1 \right]$$
+
+                Además, este índice guarda la peculiaridad de que mantiene una fuerte relación con 
+                parámetros con el Índice de Área Foliar (LAI, por sus siglas en inglés), que es directamente 
+                atribuible con la funcionalidad (actividad fotosintética) de la planta (Asrar et al., 1984). <br>
+                <br><span class="tab"></span>
+                A pesar de presentar esta oportuna cualidad, a la hora de descargar las imágenes desde 
+                la base de datos oportuna, se sigue presentando algo de ruido durante la extracción del NDVI, 
+                que debe ser corregido antes de emplearse. Este ruido suele deberse a la presencia de nubes, 
+                nieve, sombras o masas de agua, y tiende a reducir el valor medio de NDVI. <br>
+                <br><span class="tab"></span>
+                Por tanto, para el estudio de la dinámica de la vegetación se suele emplear el NDVI 
+                máximo anual, que se basa, como su propio nombre indica, en la extracción del valor máximo 
+                de la composición anual de imágenes. Se toma dicho valor, en contraste a otros como el NDVI 
+                mínimo o medio anual, pues este minimiza las distorsiones (ruido) y mejora las imágenes de 
+                la serie temporal (HOLBEN, 1986; Paruelo & Lauenroth, 1998), por lo que es más fiable. 
+                Aunque con menos frecuencia, también pueden darse valores elevados falsos, debido a 
+                ángulos solares y del sensor muy perpendiculares a la superficie de la Tierra (VIOVY et al., 
+                1992). <br>
+                <br><span class="tab"></span>
+                Con las capas ráster de NDVI máximo anual pudimos construir una capa multibanda de 
+                la serie temporal deseada, en la que cada banda representaba un año. En este caso se empleó 
+                la librería raster (Hijmans, 2010) dentro de R. Con el construimos dos stacks (capas 
+                multibanda), una de toda la serie temporal (1984-2024), y otra de los últimos 10 años (2015
+                2024). 
+            </p>
+
+            <h3>4.3.2. Landsat</h3>
+
+            <p>
+                El programa Landsat consiste en una serie de misiones satelitales, cuyo objetivo es la 
+                recolección remota de datos sobre la superficie de la Tierra. Este es manejado conjuntamente 
+                por la NASA y el USGS. 
+            </p>
+
+            <figure>
+                    <img 
+                    src="LandsatAcquisitions.png"
+                    class="imagen"
+                    alt="Densidad de toma de imágenes de las misiones Landsat 1-8"
+                    >
+                    <figcaption>
+                        Ilustración 11: Densidad de toma de imágenes de las misiones Landsat 1-8. Fuente: Landsat: the Cornerstone of Global 
+                        Land Imaging | Landsat Science.    
+                    </figcaption>
+            </figure>
+
+            <p>
+                Los satélites de las misiones del programa Landsat llevan recabando información de la 
+                superficie terrestre desde hace más 5 décadas (Ilustración 12), desde su primer lanzamiento 
+                con Landsat 1 en 1972 (Wulder et al., 2019), lo que le convierte en el programa de observación 
+                ininterrumpida de la Tierra más longevo (Wulder et al., 2016). Esto, su largo histórico, es lo 
+                que le confiere un gran valor a la hora de poder analizar y estudiar largas series temporales 
+                sobre diversos fenómenos terrestres (Ilustración 11).
+            </p>
+
+            <figure>
+                    <img 
+                    src="LNext_Revised_Timeline_Update_20240215-2000x1200.png"
+                    class="imagen"
+                    alt="Línea de tiempo de las misiones Landsat"
+                    >
+                    <figcaption>
+                        Ilustración 12: Línea de tiempo de las misiones de Landsat. Fuente: Timeline | Landsat Science.    
+                    </figcaption>
+            </figure>
+
+            <p>
+                Fue en 2008 cuando con se produjo un cambio en su política de datos, de modo que 
+                comenzaron a ser de libre acceso para todo el público (Woodcock et al., 2008). <br>
+                <br><span class="tab"></span>
+                Landsat es uno de los más de 70 programas existentes de observación remota de la 
+                Tierra. Sin embargo, este posee, a parte de su ya mencionado largo histórico, una resolución 
+                espacial de 30 metros por píxel, lo que le hace destacar frente a otros programas de gran 
+                longevidad como lo es MODIS (Terra & Aqua Moderate Resolution Imaging 
+                Spectroradiometer), que tan solo ofrece productos con una resolución de 250, 500 y 1000 
+                metros. 
+            </p>
+
+            <figure>
+                    <img 
+                    src="LandsatSpectralBands_20240319.png"
+                    class="imagen"
+                    alt="Resumen de los sensores que posee cada una de las misiones Landsat"
+                    >
+                    <figcaption>
+                        Ilustración 13: Resumen de los sensores que posee cada una de las misiones Landsat. Fuente: Landsat: the Cornerstone of 
+                        Global Land Imaging | Landsat Science.     
+                    </figcaption>
+            </figure>
+
+            <p>
+                A pesar de su, relativamente, baja resolución temporal, recientemente se están 
+                llevando a cabo grandes esfuerzos en la harmonización de datos entre distintos programas 
+                como es el caso de la misión Sentinel-2 (Ju et al., 2025), lo que en conjunto les confiere una 
+                mayor resolución temporal. 
+            </p>
+
+            <h3>4.3.3. Google Earth Engine</h3>
+
+            <p>
+                El uso de datos generados mediante teledetección se ha estado expandiendo a lo largo 
+                de los últimos años. Este incremento ha sido consecuencia del aumento paralelo en el número 
+                de satélites disponibles, así como por la mejora en la resolución (espacial, temporal, espectral 
+                y temporal) de los datos ofrecidos por estos. Todo ello ha permitido a los usuarios, al menos 
+                potencialmente, acceder y estudiar conjuntos masivos de series temporales, pero 
+                subsecuentemente también ha incrementado el tiempo y coste computacional requeridos 
+                para el procesamiento de estos enormes conjuntos de datos (Vizzari, 2022). <br>
+                <br><span class="tab"></span>
+                En la última década, el procesamiento de datos de teledetección ha estado virando 
+                desde las estaciones físicas tradicionales de trabajo a plataformas basadas en la nube. Estas 
+                permiten al usuario acceder y analizar datos geoespaciales, tanto preprocesados como 
+                originales, a través de interfaces relativamente intuitivas y fáciles de usar, pero 
+                tremendamente poderosas computacionalmente. Entre todas estas, <i>Google Earth Engine</i> 
+                (GEE) es una plataforma alojada en la nube, que ofrece soluciones a los problemas 
+                relacionados con el almacenado, procesamiento y accesibilidad de este tipo de datos. <br>
+                <br><span class="tab"></span>
+                GEE consiste en un catálogo enorme (varios petabytes) de datos ya preprocesados y 
+                listos para poder practicar cualquier análisis que el usuario desee. Esta herramienta se 
+                controla a través de una <i>Interfaz de Programación de Aplicaciones</i> (API), con la que el usuario 
+                interactúa mediante un <i>Ambiente de Desarrollo Interactivo</i> (IDE), el editor de código, el cual 
+                permite un manejo rápido del procesamiento y visualización de los datos (Gorelick et al., 
+                2017). Esta IDE está diseñada para escribir, desarrollar y correr complejos <i>scripts</i> aplicando la 
+                API de <i>JavaScript</i>, empleando para ello la infraestructura computacional que suministra 
+                Google (Tamiminia et al., 2020). <br>
+                <br><span class="tab"></span>
+                El catálogo que ofrece alberga una gran cantidad de datos geoespaciales procedentes 
+                de sistemas de imágenes satelitales y aéreos, de longitudes de onda tanto ópticas como no 
+                ópticas, con una antigüedad de más de 40 años (Kumar & Mutanga, 2018). <br>
+                <br><span class="tab"></span>
+                En nuestro caso, empleamos los servicios de esta plataforma para la obtención de las 
+                capas de NDVI. 
+            </p>
+
+            <h2>4.4. Análisis de tendencia en el funcionamiento</h2>
+
+            <p>
+                Con el aumento del calentamiento global y de las actividades humanas, se han visto 
+                intensificados los factores de estrés que sufren las masas forestales. El estado de estas masas 
+                puede ser monitoreado, como ya se ha visto con anterioridad, mediante el empleo de 
+                parámetros como el NDVI, que en las últimas décadas tiende a presentar un comportamiento 
+                no estacionario a lo largo del tiempo y el espacio. <br>
+                <br><span class="tab"></span>
+                La preocupación por el análisis de la tendencia en el estado fitosanitario de estas masas 
+                se está viendo así mismo intensificado. Reflejo de ello es el incremento de la literatura 
+                científica relacionada con este campo del conocimiento. <br>
+                <br><span class="tab"></span>
+                El aumento de la información procedente de imágenes satelitales nos permite 
+                construir enormes series temporales de datos sobre el funcionamiento de las masas de 
+                pinares de repoblación. Esto, a su vez, nos permite evaluar cómo evoluciona su salud en el 
+                tiempo, analizando, en nuestro, una variable que tomamos como respuesta del sistema a su 
+                contexto. <br>
+                <br><span class="tab"></span>
+                Las pruebas estadísticas que se emplean en el análisis de series temporales capturan 
+                la tendencia de alguna o varias de las variables estudiadas, siendo igualmente empleadas 
+                tanto las paramétricas como los no paramétricas. Las pruebas no paramétricas presentan la 
+                ventaja de que tan solo requieren que los datos sean independientes (Hamed & Ramachandra 
+                Rao, 1998). <br>
+                <br><span class="tab"></span> 
+                Una de las pruebas estadísticas no paramétricas más empleadas es la prueba de Mann
+                Kendall (Kendall, 1955; Mann, 1945). Este mide el grado de asociación monotónica de una 
+                serie de datos temporales de tamaño n, y se deriva de la prueba de correlación entre los 
+                rangos de dos variables propuesta por Kendall (1955). A diferencia de esta última, la prueba 
+                de Mann-Kendall sí que tiene en consideración el orden temporal de los datos. <br>
+                <br><span class="tab"></span>
+                La prueba de tendencia de Mann-Kendall, al ser una función de los rangos de las 
+                observaciones en lugar de sus valores reales, no se ve afectada por distribución real de la 
+                variable y es menos sensible a la presencia de valores atípicos (Hamed, 2008). <br>
+                <br><span class="tab"></span>
+                La prueba de Mann-Kendall, que detecta la presencia o ausencia de tendencia en el 
+                conjunto de datos, se emplea junto al método de regresión de Kendall-Theil-Sen (Sen, 1968; 
+                Theil, 1992), que es de naturaleza no paramétrica, y sirve para calcular la magnitud de la 
+                pendiente de la tendencia, mediante la estimación de la mediana entre todos los pares de 
+                valores de la serie. <br>
+                <br><span class="tab"></span>
+                El test de hipótesis sería:
+
+                $$$$
+
+                Así pues, el estadístico empleado en la prueba puede definirse como: 
+
+                $$$$
+
+                donde:
+
+                $$$$
+
+                De acuerdo con Mann (1945) y Kendall (1975), el estadístico S tiende a una normal 
+                cuando 𝑛 ≥ 8. Por tanto, la media y la varianza se definen como:
+
+                $$$$
+                $$$$
+
+                En presencia de empates, la varianza toma la forma:
+
+                $$$$
+
+                El test Z estandarizado se construye como: 
+
+                $$$$
+
+                Al tratarse de una prueba bilateral, el p-valor es calculado como:
+
+                $$$$
+
+                Es necesario apreciar que existen <i>𝑛 (𝑛 − 1)/2</i> posibles comparaciones entre los n pares de 
+                datos. Al dividir <i>S</i> entre <i>𝑛 (𝑛 − 1)/2</i> , el valor resultante siempre debe caer dentro del rango 
+                comprendido entre [-1, 1]. De este modo, el coeficiente de correlación <i>𝜏</i>, que es una medida 
+                del grado de asociación monotónica entre <i>Y</i> y <i>T</i>, puede definirse como: 
+
+                $$$$
+
+                Por suerte ya existe un paquete dentro de R que implementa la prueba de Mann
+                Kendall: el paquete Kendall (A.I. McLeod, 2005). Con el podemos calcular el <i>𝜏</i> de cada una de 
+                las celdas de nuestros stacks multibanda de NDVI para los periodos de 1984-2024 y 2015
+                2024. 
+                Con estos mapas podemos generar un nuevo mapa, que refleje si se ha producido un 
+                cambio de tendencia en los últimos años, restando la tendencia del periodo que abarca 1984
+                2024 a la de los últimos 10 años (2015-2024). 
+                Por tanto, el índice que emplearemos para evaluar la tendencia en la evolución de las 
+                masas de pinares puede expresarse mediante la siguiente ecuación:
+
+                $$$$
+
+                Este representa nuestra variable respuesta, pues el cambio en los valores de NDVI a lo 
+                largo del tiempo depende del resto de variables abióticas (variables independientes). La 
+                ecuación que expresa esta dependencia puede definirse como: 
+
+                $$$$
+
+                donde $𝜏_𝑇$ y $𝜏_𝑃$ representan la tendencia de la temperatura y la precipitación del periodo 
+                seleccionado, respectivamente, <i>R</i> es la <i>radiación</i>, <i>MDE</i> es el <i>modelo digital de elevaciones</i> y 
+                <i>TWI</i> el <i>índice de humedad topográfica</i>. 
+                También se pueden deducir diferencias en la evolución de cada una de las especies, al 
+                comparar mediante un análisis <i>ANOVA</i>>, y sus posteriores pruebas <i>post-hoc</i>, las medias de los 
+                valores de nuestra variable respuesta para cada una de las especies. 
+            </p>
+
+            <h1>5. Resultados y discusión</h1>
+
+            <h2>5.1. Metodología de seguimiento de los pinares de repoblación</h2>
+
+            <p>
+                La metodología que proponemos consiste en la descarga y procesado de datos 
+                geoespaciales que nos permitan evaluar el estado y evolución de masas de pinares. <br>
+                <br><span class="tab"></span> 
+                Para ello, elaboramos un mapa de distribución de especies de pinos y, posteriormente, 
+                analizamos la evolución funcional de cada una de ellas con respecto a las variables que 
+                constituyen su contexto abiótico (Ilustración 14).
+            </p>
+
+            <figure>
+                    <img 
+                    src="Diagrama de flujo.jpg"
+                    class="imagen"
+                    alt="Diagrama de flujo de toda la metodología de trabajo"
+                    >
+                    <figcaption>
+                        Ilustración 14: Diagrama de flujo de la metodología elaborada. Elaboración propia generada mediante draw.io.      
+                    </figcaption>
+            </figure>
+
+            <h2>5.2. Mapa de distribución de los pinares de repoblación</h2>
+
+            <p>
+                El mapa de distribución de especies de pinos fue obtenido del mapa de vegetación 
+                escala 1:10000 de la REDIAM. Este muestra la distribución a las especies de pinos presentes 
+                en nuestro área de estudio (Ilustración 15). 
+            </p>
+
+            <figure>
+                    <img 
+                    src="Mapa de pinos.png"
+                    class="imagen"
+                    alt=" Mapa de distribución de especies de pinos"
+                    >
+                    <figcaption>
+                        Ilustración 15: Mapa de distribución de especies de pinos. Elaboración propia mediante QGIS.       
+                    </figcaption>
+            </figure>
+
+            <p>
+                En la zona septentrional y la costa oeste se presentan principalmente masas de pinares 
+                de Pinus pinea. Por otro lado, en la zona oriental y la costa meridional, la especie con mayor 
+                presencia es Pinus halepensis y algunas masas de Pinus nigra en áreas de mayor cota. 
+            </p>
+
+            <h2>5.3. Caracterización de la tendencia del funcionamiento de los pinares de repoblación</h2>
+
+            <h3>5.3.1. Tendencia interanual de toda la serie temporal (1984-2024)</h3>
+
+            <figure>
+                    <img 
+                    src="tendencia larga.png"
+                    class="imagen"
+                    alt="Mapa de la distribución de tau durante el periodo de 1984-2024"
+                    >
+                    <figcaption>
+                        Ilustración 16: Mapa de la distribución de tau durante el periodo de 1984-2024. Elaboración propia mediante QGIS.        
+                    </figcaption>
+            </figure>
+
+            <p>
+                La tendencia general de toda la serie temporal es positiva (Ilustración 17). 
+                Especialmente destacable la tendencia muy positiva localizada principalmente en la zona 
+                ubicada más al noreste de nuestro área de estudio (Ilustración 18). Esta zona corresponde 
+                principalmente a masas de pinares de Pinus nigra, Pinus pinaster y Pinus halepensis. 
+            </p>
+
+            <figure>
+                    <img 
+                    src="densidad_tau_largo.png"
+                    class="imagen"
+                    alt="Densidad de la distribución de valores de tau para el periodo 1984-2024"
+                    >
+                    <figcaption>
+                        Ilustración 17: Gráfico de densidad de la distribución de valores de tau para el periodo 1984-2024. Elaboración propia mediante R.         
+                    </figcaption>
+            </figure>
+
+            <h3>5.3.2. Tendencia interanual reciente (2015-2024)</h3>
+
+            <p>
+                A diferencia de la tendencia de la serie completa, la tendencia de los últimos 10 años 
+                de esta tiende a rondar valores cercanos al 0 (Ilustración 19).
+            </p>
+
+            <figure>
+                    <img 
+                    src="tendencia corta.png"
+                    class="imagen"
+                    alt="Mapa de distribución de valores de tau para la serie 2015-2024"
+                    >
+                    <figcaption>
+                        Ilustración 18: Mapa de distribución de valores de tau para la serie 2015-2024. Elaboración propia mediante QGIS.          
+                    </figcaption>
+            </figure>
+
+            <p>
+                Las tendencias más negativas se destacan en áreas de la zona meridional del área de 
+                estudio, ubicadas cerca de la costa bañada por el mar Mediterráneo (Ilustración 18). 
+            </p>
+
+            <figure>
+                    <img 
+                    src="densidad_tau_corto.png"
+                    class="imagen"
+                    alt="Densidad de la distribución de valores de tau en la serie de 2015-2024"
+                    >
+                    <figcaption>
+                        Ilustración 19: Gráfico de densidad de la distribución de valores de tau en la serie de 2015-2024. Elaboración propia mediante R.          
+                    </figcaption>
+            </figure>
+
+            <h3>5.3.3. Índice de la tendencia en el funcionamiento de los pinares de repoblación (tendencia interanual reciente vs tendencia interanual de toda la serie)</h3>
+
+            <p>
+                Como puede apreciarse en la imagen, nuestro índice (∆𝜏) presenta una clara ruptura 
+                con la tendencia positiva de la serie completa. La diferencia de la tendencia a largo plazo y a 
+                corto plazo nos da una idea de cómo cambia el patrón de funcionamiento en los últimos años. 
+                Los valores positivos de esta diferencia muestran lugares en los que en los últimos años hay 
+                una tendencia a mayor producción primaria que en toda la serie (Ilustración 20). Por el 
+                contrario, los valores negativos de este índice muestran lugares en los que la tendencia en los 
+                últimos años es más baja que en toda la serie. Estos lugares muestran por tanto un cambio de 
+                patrón hacia menos capacidad de producir biomasa. 
+            </p>
+
+            <figure>
+                    <img 
+                    src="diferencia.png"
+                    class="imagen"
+                    alt="Mapa de distribución de valores de ∆𝝉."
+                    >
+                    <figcaption>
+                        Ilustración 20: Mapa de distribución de valores de ∆𝝉. Elaboración propia mediante QGIS.           
+                    </figcaption>
+            </figure>
+
+            <figure>
+                    <img 
+                    src="densidad_tau_combinado.png"
+                    class="imagen"
+                    alt="Densidades de los valores de ∆𝝉 (serie corta menos serie larga)"
+                    >
+                    <figcaption>
+                        Ilustración 21: Gráfico de densidades de los valores de ∆𝝉 (serie corta menos serie larga), serie corta (2015-2024) y serie 
+                        larga (1984-2024). Elaboración propia mediante R.          
+                    </figcaption>
+            </figure>
+
+            <p>
+                Se observa que la gran mayoría de los lugares con valores negativos están en las 
+                montañas Béticas y en el centro de Sierra Morena. Los valores más negativos se hallan en las 
+                zonas ubicadas más al suroeste de nuestro área de estudio. <br>
+                <br><span class="tab"></span>
+                Se observa que el histograma de la serie completa (Ilustración 21) es mucho más 
+                homogéneo (hay muchos píxeles con valores similares) que el de la serie corta (hay más 
+                valores diferentes en la tendencia). Además, el punto medio del histograma de la serie corta 
+                tiene valores de tendencia menores que el de la serie larga. Esto indica que, en general, hay 
+                un cambio en la tendencia hacia menos capacidad de producir biomasa en los pinares 
+                estudiados. <br>
+                <br><span class="tab"></span>
+                El comportamiento observado en el índice que muestra el incremento de los valores 
+                de tendencia puede deberse, al menos, a dos razones. <br>
+                <br><span class="tab"></span>
+                Uno es el efecto de la longitud de la serie temporal: en la serie larga hay muchos más 
+                años que en la corta. Esto hace que los resultados tiendan con más facilidad a un valor 
+                promedio concreto. Por eso el histograma obtenido es más estrecho y hay muchos píxeles con 
+                los mismos valores de tendencia. No obstante, pensamos que este efecto no es muy relevante 
+                puesto que la serie corta también tiene un número apreciable de años (10). <br>
+                <br><span class="tab"></span>
+                Otro efecto podría ser el del comportamiento ecológico diferencial de los pinares en 
+                las dos fechas estudiadas: En la serie temporal larga se observa claramente el efecto del 
+                crecimiento de los pinares desde su plantación en la década de los 70-80. El inicio de la serie 
+                temporal (1984) coincide aproximadamente con el momento en el que los árboles 
+                comenzaron a crecer de manera intensa. La señal observada responde por tanto a este efecto 
+                sucesional: hay una tendencia hacia el aumento de la producción primaria y por tanto de la 
+                biomasa. Esta tendencia se ve corroborada o intensificada por el conocido patrón de 
+                abandono de usos del suelo tradicionales en este rango temporal. Este proceso se conoce con 
+                el término de “greening”" que es muy común en la cuenca Mediterránea. <br>
+                <br><span class="tab"></span> 
+                Por otro lado, en la serie temporal corta se observa un cambio de tendencia evidente. 
+                Hay muchos píxeles en los que el incremento de tendencia es negativo. Esto puede deberse, 
+                entre otras, a las siguientes razones: 
+                <ul class="lista">
+                    <li>En la última década se observa que los árboles plantados a mediados del s. XX han 
+                        entrado en una fase intensa de competencia intraespecífica. <br>
+                        <br><span class="tab"></span>
+                        Como todos son coetáneos y de la misma especie (en cada plantación), el 
+                        proceso de competencia se pone de manifiesto de forma muy intensa y rápida. De 
+                        alguna forma, todos se hacen “adultos” a la vez y esto aumenta drásticamente sus 
+                        necesidades de agua y nutrientes. <br>
+                         <br><span class="tab"></span> 
+                        Dado que el proceso de edafogénesis es mucho más lento que el de crecimiento 
+                        de los árboles, es plausible pensar que estas plantaciones se estén quedando sin 
+                        recursos. Eso explicaría el cambio de tendencia. 
+                    </li>
+                    <li>Por otro lado, en la última década comienzan a hacerse patentes los efectos del cambio 
+                        climático. La temperatura está aumentando y el régimen de precipitaciones ha 
+                        cambiado. <br>
+                        <br><span class="tab"></span> 
+                        Esto parece haber estimulado, por un lado, el crecimiento de los árboles en 
+                        invierno (Suárez-Muñoz et al., 2023) y, por otro, su posible muerte por sequía en 
+                        verano. El resultante de todo esto puede contribuir a explicar el cambio de tendencia 
+                        observado. 
+                    </li>
+                </ul>
+            </p>
+
+            <h2>5.4. Relación de los cambios en la tendencia del funcionamiento de los pinares de repoblación con su contexto abiótico</h2>
+
+            <p>
+                Con objeto de evaluar en qué medida los indicadores de NDVI propuestos en la 
+                metodología recogen bien los cambios en el funcionamiento de los pinares, se ha realizado un 
+                análisis exploratorio que relacionad dicho índice con una serie de variables independientes 
+                (temperatura, precipitación, etc.). <br>
+                <br><span class="tab"></span> 
+                Para hallar diferencias en las distribuciones de ∆𝜏 en cada especie, realizamos un 
+                análisis de varianza (ANOVA), de modo que podamos descubrir si la especie determina el 
+                comportamiento de ∆𝜏. Por tanto, es necesario comprobar si cada una de las poblaciones 
+                cumple el supuesto de normalidad. <br>
+                <br><span class="tab"></span>
+                El test de ajuste de Kolmogorov-Smirnov, con corrección de Lilliefors (Lilliefors, 1967), 
+                es el más indicado para comprobar dicha normalidad, pues se tratan de muestras con un  
+                tamaño 𝑛 ≥ 50 (𝑛 = 2500). El paquete nortest (Gross & Ligges, 2006) de R tiene la función 
+                nortest::lillietest(), que aplica directamente el test sobre nuestros datos. <br>
+                <br><span class="tab"></span>
+                Como puede apreciarse, tan solo en la especie de <i>P. halepensis</i> y en la población 
+                genérica de <i>Pinus</i> se cumple el supuesto de normalidad (Tabla 1).
+            </p>
+
+            <figure>
+                    <img 
+                    src="tabla 1.jpg"
+                    class="imagen"
+                    alt="Tabla de normalidades"
+                    >
+                    <figcaption>
+                        Tabla 1: Tabla que refleja si existe un ajuste significativo de las muestras de cada una de las especies a una distribución 
+                        normal.           
+                    </figcaption>
+            </figure>
+
+            <p>
+                Además de la normalidad, también es necesario tener en cuenta la homocedasticidad 
+                (homogeneidad de varianzas) en los datos de cada grupo (especie). Para ello basta con aplicar 
+                el test de Levene (Brown & Forsythe, 1974), que ya viene incorporado en el paquete rstatix 
+                (Kassambara, 2019) mediante la función rstatix::levene_test().
+            </p>
+
+            <figure>
+                    <img 
+                    src="densidad_facetas_especie_tau.png"
+                    class="imagen"
+                    alt="Densidad de la distribución de los valores de ∆𝝉 para cada una de las muestras de cada una de las especies"
+                    >
+                    <figcaption>
+                        Ilustración 22: Gráficos de densidad de la distribución de los valores de ∆𝝉 para cada una de las muestras de cada una de 
+                        las especies.            
+                    </figcaption>
+            </figure>
+
+            <p>
+                Al aplicarlo sobre nuestros datos, el resultado (<i>ℱ</i>=21.964, <i>𝑝−𝑣𝑎𝑙𝑜𝑟</i>=8.74∗
+                10−30 ) muestra, con un nivel de significación 𝛼=0.05, que los datos presentan 
+                heterodasticidad. Por tanto, al poseer varianzas significativamente no homogéneas, es más 
+                conveniente emplear el test ANOVA de Welch (Welch, 1951). Bajo condiciones de no 
+                normalidad y de heterocedasticidad, la bibliografía señala que es más conveniente emplear este test frente al test de rangos de Kruskal-Wallis, especialmente con tamaños de muestras 
+                grandes (como es nuestro caso: 𝑛𝑘=2500). <br>
+                <br><span class="tab"></span>
+                El test ANOVA de Welch viene implementado en R mediante la función 
+                <i>rstatix::welch_anova_test()</i>. En este caso, con un nivel de significación 𝛼=0.05, el resultado 
+                del test (ℱ=115.23,𝑝−𝑣𝑎𝑙𝑜𝑟=2.2∗10−16) muestra la existencia de una diferencia 
+                significativa en la media de al menos uno de los grupos (Ilustración 22). <br>
+                <br><span class="tab"></span>
+                Una vez comprobada la existencia de una diferencia significativa en la media de al 
+                menos uno de los grupos, se procede con el test de Games-Howell (Games & Howell, 1976) 
+                para la comparación entre las medias de las especies (Tabla 2). Se trata de una prueba <i>post-hoc</i> que se emplea después de haber obtenido una diferencia significativa en el test ANOVA 
+                de Welch. Permite identificar pares de grupos con medias significativamente diferentes, 
+                además de la dirección de dicha diferencia.
+            </p>
+
+            <figure>
+                    <img 
+                    src="tabla 2.jpg"
+                    class="imagen"
+                    alt="Diferencias de las medias de ∆𝝉"
+                    >
+                    <figcaption>
+                        Tabla 2: Diferencias de las medias de ∆𝝉 entre cada par de especies.
+                    </figcaption>
+            </figure>
+
+            <p>
+                A pesar de ser significativa la diferencia entre la mayoría de las especies, la relación de 
+                estas diferencias queda fuera del alcance este trabajo, pues no se tratan de diferencias 
+                claramente palpables, y dependen de la experiencia profesional del analista de datos el poder 
+                detectar patrones que puedan explicar dichas diferencias. <br>
+                <br><span class="tab"></span>
+                Por último, sin llegar a entrar en la complejidad de un modelo de variables explicativas, 
+                hemos tratado de hacer un análisis exploratorio de nuestros datos para tratar de descubrir 
+                posibles correlaciones entre nuestra variable dependiente (<i>∆𝜏</i>) y el resto de las variables 
+                independientes. <br>
+                <br><span class="tab"></span> 
+                Para estimar estas correlaciones hemos generado 8 modelos de correlación lineal para 
+                cada una de las variables, uno para cada una de las especies. Estos estiman la correlación lineal 
+                de ∆𝜏 con el resto de las variables, dentro de cada una de las especies. <br>
+                <br><span class="tab"></span> 
+                De cada uno de estos modelos extrajimos su coeficiente de determinación (𝑅2=
+                𝑠𝑦̂2 𝑠𝑦2 ⁄ ∈[0,1]) y su coeficiente de correlación lineal de Pearson (𝑟𝑥𝑦=𝑠𝑥𝑦 𝑠𝑥𝑠𝑦 ⁄ ∈[−1,1]). 
+                Para estimar si los resultados son significativos o no, también extrajimos el p-valor, que, en el 
+                caso de regresiones simples, sirve para estimar la significancia de ambos resultados. <br>
+                <br><span class="tab"></span>
+                Se puede observar como el poder explicativo de cada una de las variables de forma 
+                individual es bastante bajo (Tablas 3 y 4), a pesar de que, por la propia fisiología de la planta, 
+                estas son variables que poseen una incidencia directa en el desarrollo de esta. <br>
+                <br><span class="tab"></span> 
+                Por tanto, esto podría considerarse como una prueba de la necesidad de un modelo 
+                multivariable para poder relacionar el comportamiento de <i>∆𝜏</i> con las variables abióticas que, 
+                suponemos, son las que lo influyen.
+            </p>
+
+            <figure>
+                    <img 
+                    src="tabla 3.jpg"
+                    class="imagen"
+                    alt="Correlación entre ∆𝝉 y las variables independientes precipitación y temperatura"
+                    >
+                    <figcaption>
+                        Tabla 3: Correlación entre ∆𝝉 y las variables independientes precipitación y temperatura.
+                    </figcaption>
+            </figure>
+            <figure>
+                    <img 
+                    src="tabla 4.jpg"
+                    class="imagen"
+                    alt="Correlación entre ∆𝝉 y las variables independientes MDE, radiación y TWI"
+                    >
+                    <figcaption>
+                        Tabla 4: Correlación entre ∆𝝉 y las variables independientes MDE, radiación y TWI.
+                    </figcaption>
+            </figure>
+
+            <h1>6. Conclusiones</h1>
+
+            <p>
+                El método propuesto combina una metodología con gran potencial de representación 
+                espacial y una serie de parámetros que recogen la variabilidad espaciotemporal de los pinares 
+                de repoblación. Además, el código informático empleado (https://github.com/JRRaya/Decaimiento) está disponible, por lo que la metodología se 
+                puede aplicar y mejorar en su caso. <br>
+                <br><span class="tab"></span>
+                En el proceso de aplicación de la metodología anterior hemos generado un mapa de 
+                distribución de las distintas especies de pinos existentes en Andalucía. Este resultado coincide 
+                con el conocimiento experto del que disponemos sobre la distribución de los pinos. <br>
+                <br><span class="tab"></span>
+                El análisis de la serie temporal larga denota una tendencia creciente en el 
+                funcionamiento de los pinares de repoblación. Esto coincide con el conocimiento experto que 
+                se tiene de este proceso y con trabajos similares realizados en campo. Se puede interpretar 
+                como el crecimiento de los pinares tras su implantación hace décadas. <br>
+                <br><span class="tab"></span>
+                El análisis de la serie temporal reciente muestra una tendencia hacia menos 
+                funcionalidad y por tanto menos producción primaria. Este comportamiento, descrito por 
+                primera vez de manera extensiva en Andalucía en este trabajo, podría explicarse por el 
+                incipiente impacto del cambio climático en los pinares o por el aumento de la competencia 
+                intraespecífica en los mismos. <br>
+                <br><span class="tab"></span>
+                No se ha observado un patrón claro que relacione el incremento de tau (llámalo mejor 
+                aquí) con las variables independientes seleccionadas. Esto indica que la complejidad del 
+                proceso de decaimiento debe de ser abordada con modelos estadísticos más elaborados. <br>
+                <br><span class="tab"></span> 
+                Estos análisis, si bien no han aportado resultados concluyentes, sí han incidido 
+                notablemente en el aprendizaje del estudiante, que se ha familiarizado con modelos 
+                estadísticos y con su programación en R. <br>
+                <br><span class="tab"></span>
+                Por último, los análisis exploratorios anteriores muestran ciertas diferencias en el 
+                comportamiento de las distintas especies de pinos. Estas diferencias podrían explorarse con 
+                detalle usando modelos estadísticos más complejos.
+            </p>
+
+            <h1>7. Bibliografía</h1>
+
+            <p>
+                Adams, H. D., Guardiola-Claramonte, M., Barron-Gafford, G. A., Villegas, J. C., Breshears, D. D., Zou, C. B., Troch, 
+                P. A., & Huxman, T. E. (2009). Temperature sensitivity of drought-induced tree mortality portends increased 
+                regional die-off under global-change-type drought. Proceedings of the National Academy of Sciences of the 
+                United States of America, 106(17), 7063-7066. https://doi.org/10.1073/pnas.0901438106 <br>
+                Adams, H. D., Zeppel, M. J. B., Anderegg, W. R. L., Hartmann, H., Landhäusser, S. M., Tissue, D. T., Huxman, T. E., 
+                Hudson, P. J., Franz, T. E., Allen, C. D., Anderegg, L. D. L., Barron-Gafford, G. A., Beerling, D. J., Breshears, D. D., 
+                Brodribb, T. J., Bugmann, H., Cobb, R. C., Collins, A. D., Dickman, L. T., … McDowell, N. G. (2017). A multi-species 
+                synthesis of physiological mechanisms in drought-induced tree mortality. Nature Ecology & Evolution, 1(9), 1285
+                1291. https://doi.org/10.1038/s41559-017-0248-x <br>
+                AEMET. (2011). Atlas climático ibérico. Iberian Climate Atlas. <br>
+                A.I. McLeod. (2005). Kendall: Kendall Rank Correlation and Mann-Kendall Trend Test (p. 2.2.1) [Dataset]. 
+                https://doi.org/10.32614/CRAN.package.Kendall <br>
+                Allen, C. D., Breshears, D. D., & McDowell, N. G. (2015). On underestimation of global vulnerability to tree 
+                mortality and forest die-off from hotter drought in the Anthropocene. Ecosphere, 6(8), art129. 
+                https://doi.org/10.1890/ES15-00203.1 <br>
+                Allen, C. D., Macalady, A. K., Chenchouni, H., Bachelet, D., McDowell, N., Vennetier, M., Kitzberger, T., Rigling, A., 
+                Breshears, D. D., Hogg, E. H. (Ted), Gonzalez, P., Fensham, R., Zhang, Z., Castro, J., Demidova, N., Lim, J.-H., Allard, 
+                G., Running, S. W., Semerci, A., & Cobb, N. (2010). A global overview of drought and heat-induced tree mortality 
+                reveals emerging climate change risks for forests. Forest Ecology and Management, 259(4), 660-684. 
+                https://doi.org/10.1016/j.foreco.2009.09.001 <br>
+                Anderegg, W. R. L., Flint, A., Huang, C., Flint, L., Berry, J. A., Davis, F. W., Sperry, J. S., & Field, C. B. (2015). Tree 
+                mortality predicted from drought-induced vascular damage. Nature Geoscience, 8(5), 367-371. 
+                https://doi.org/10.1038/ngeo2400 <br>
+                Asner, G. P. (2015). Organismic remote sensing for tropical forest ecology and conservation. Annals of the 
+                Missouri Botanical Garden, 100(3), 127-140. https://doi.org/10.3417/2012016 <br>
+                Asrar, G., Fuchs, M., Kanemasu, E. T., & Hatfield, J. L. (1984). Estimating Absorbed Photosynthetic Radiation and 
+                Leaf Area Index from Spectral Reflectance in Wheat. Agronomy Journal, 76(2), 300-306. 
+                https://doi.org/10.2134/agronj1984.00021962007600020029x <br>
+                Brown, M. B., & Forsythe, A. B. (1974). Robust Tests for the Equality of Variances. Journal of the American 
+                Statistical Association, 69(346), 364-367. https://doi.org/10.2307/2285659 <br>
+                Choat, B., Brodribb, T. J., Brodersen, C. R., Duursma, R. A., López, R., & Medlyn, B. E. (2018). Triggers of tree 
+                mortality under drought. Nature, 558(7711), 531-539. https://doi.org/10.1038/s41586-018-0240-x <br>
+                Conrad, O., Bechtel, B., Bock, M., Dietrich, H., Fischer, E., Gerlitz, L., Wehberg, J., Wichmann, V., & Böhner, J. 
+                (2015). System for Automated Geoscientific Analyses (SAGA) v. 2.1.4. Geoscientific Model Development, 8(7), 
+                1991-2007. https://doi.org/10.5194/gmd-8-1991-2015 <br>
+                Consejería de Sostenibilidad, Medio Ambiente y Economía Azul. Junta de Andalucía. (s. f.). Cartografía de 
+                evaluación de los servicios ecosistémicos en Andalucía y análisis de indicadores. 2022. Catálogo IDEAndalucia. 
+                Recuperado 21 de agosto de 2025, de http://ideapruebas.ieca.juntaandalucia.es/catalogo/inspire/srv/api/records/c2b463d0-c243-423e-855e-14a98c232974 <br>
+                Curran, P. J. (1989). Remote sensing of foliar chemistry. Remote Sensing of Environment, 30(3), 271-278. 
+                https://doi.org/10.1016/0034-4257(89)90069-2 <br>
+                Dunnington, D., Vanderhaeghe, F., Caha, J., & Muenchow, J. (2023). qgisprocess: Use «QGIS» Processing 
+                Algorithms (p. 0.4.1) [Dataset]. https://doi.org/10.32614/CRAN.package.qgisprocess <br>
+                Engelbrecht, B. M. J., & Kursar, T. A. (2003). Comparative drought-resistance of seedlings of 28 species of co
+                occurring tropical woody plants. Oecologia, 136(3), 383-393. https://doi.org/10.1007/s00442-003-1290-8 <br>
+                Farr, T. G., Rosen, P. A., Caro, E., Crippen, R., Duren, R., Hensley, S., Kobrick, M., Paller, M., Rodriguez, E., Roth, 
+                L., Seal, D., Shaffer, S., Shimada, J., Umland, J., Werner, M., Oskin, M., Burbank, D., & Alsdorf, D. (2007). The 
+                Shuttle Radar Topography Mission. Reviews of Geophysics, 45(2). https://doi.org/10.1029/2005RG000183 <br>
+                Games, P. A., & Howell, J. F. (1976). Pairwise Multiple Comparison Procedures with Unequal N’s and/or 
+                Variances: A Monte Carlo Study. Journal of Educational Statistics, 1(2), 113-125. 
+                https://doi.org/10.2307/1164979 <br>
+                Gómez-Zotano, J., Alcántara-Manzanares, J., Olmedo-Cobo, J. A., & Martínez-Ibarra, E. (2015). La sistematización 
+                del clima mediterráneo: Identificación, clasificación y caracterización climática de Andalucía (España). Revista de 
+                geografía Norte Grande, 61, 161-180. https://doi.org/10.4067/S0718-34022015000200009 <br>
+                Gorelick, N., Hancher, M., Dixon, M., Ilyushchenko, S., Thau, D., & Moore, R. (2017). Google Earth Engine: 
+                Planetary-scale geospatial analysis for everyone. Remote Sensing of Environment, 202, 18-27. 
+                https://doi.org/10.1016/j.rse.2017.06.031 <br>
+                Gross, J., & Ligges, U. (2006). nortest: Tests for Normality (p. 1.0-4) [Dataset]. 
+                https://doi.org/10.32614/CRAN.package.nortest <br>
+                Hamed, K. H. (2008). Trend detection in hydrologic data: The Mann–Kendall trend test under the scaling 
+                hypothesis. Journal of Hydrology, 349(3), 350-363. https://doi.org/10.1016/j.jhydrol.2007.11.009 <br>
+                Hamed, K. H., & Ramachandra Rao, A. (1998). A modified Mann-Kendall trend test for autocorrelated data. 
+                Journal of Hydrology, 204(1), 182-196. https://doi.org/10.1016/S0022-1694(97)00125-X <br>
+                Hansen, M. C., & Loveland, T. R. (2012). A review of large area monitoring of land cover change using Landsat 
+                data. Remote Sensing of Environment, 122, 66-74. https://doi.org/10.1016/j.rse.2011.08.024 <br>
+                Hansen, M. C., Potapov, P. V., Moore, R., Hancher, M., Turubanova, S. A., Tyukavina, A., Thau, D., Stehman, S. V., 
+                Goetz, S. J., Loveland, T. R., Kommareddy, A., Egorov, A., Chini, L., Justice, C. O., & Townshend, J. R. G. (2013). 
+                High-Resolution Global Maps of 21st-Century Forest Cover Change. Science, 342(6160), 850-853. 
+                https://doi.org/10.1126/science.1244693 <br>
+                Hernández, O. G. (2022). Tendencias recientes del NDVI en Andalucía: Los límites del reverdecimiento. Boletín 
+                de La Asociación de Geógrafos Españoles, 94, Article 94. https://doi.org/10.21138/bage.3246 <br>
+                Hijmans, R. J. (2010). raster: Geographic Data Analysis and Modeling (p. 3.6-32) [Dataset]. 
+                https://doi.org/10.32614/CRAN.package.raster <br>
+                Hijmans, R. J., Barbosa, M., Bivand, R., Brown, A., Chirico, M., Cordano, E., Dyba, K., Pebesma, E., Rowlingson, B., 
+                & Sumner, M. D. (2025). terra: Spatial Data Analysis (Versión 1.8-60) [Software]. https://cran.rproject.org/web/packages/terra/index.html <br>
+                Hobbs, R. J., Higgs, E., Hall, C. M., Bridgewater, P., Chapin III, F. S., Ellis, E. C., Ewel, J. J., Hallett, L. M., Harris, J., 
+                Hulvey, K. B., Jackson, S. T., Kennedy, P. L., Kueffer, C., Lach, L., Lantz, T. C., Lugo, A. E., Mascaro, J., Murphy, S. D., Nelson, C. R., … Yung, L. (2014). Managing the whole landscape: Historical, hybrid, and novel ecosystems. 
+                Frontiers in Ecology and the Environment, 12(10), 557-564. https://doi.org/10.1890/130300 <br>
+                HOLBEN, B. N. (1986). Characteristics of maximum-value composite images from temporal AVHRR data. 
+                International Journal of Remote Sensing, 7(11), 1417-1434. https://doi.org/10.1080/01431168608948945 <br>
+                Huang, C., Anderegg, W. R. L., & Asner, G. P. (2019). Remote sensing of forest die-off in the Anthropocene: From 
+                plant ecophysiology to canopy structure. Remote Sensing of Environment, 231, 111233. https://doi.org/10.1016/j.rse.2019.111233 <br>
+                Ju, J., Zhou, Q., Freitag, B., Roy, D. P., Zhang, H. K., Sridhar, M., Mandel, J., Arab, S., Schmidt, G., Crawford, C. J., 
+                Gascon, F., Strobl, P. A., Masek, J. G., & Neigh, C. S. R. (2025). The Harmonized Landsat and Sentinel-2 version 2.0 surface 
+                reflectance dataset. Remote Sensing of Environment, 324, 114723. https://doi.org/10.1016/j.rse.2025.114723  <br>
+                Junta de Andalucía. (2006, marzo). Metodología para la elaboración de una base cartográfica de vegetación a 
+                escala de detalle. <br>
+                Kassambara, A. (2019). rstatix: Pipe-Friendly Framework for Basic Statistical Tests (p. 0.7.2) [Dataset]. 
+                https://doi.org/10.32614/CRAN.package.rstatix <br>
+                Keenan, T., Maria Serra, J., Lloret, F., Ninyerola, M., & Sabate, S. (2011). Predicting the future of forests in the 
+                Mediterranean under climate change, with niche- and process-based models: CO2 matters! Global Change 
+                Biology, 17(1), 565-579. https://doi.org/10.1111/j.1365-2486.2010.02254.x <br>
+                Kendall, M. G. (1955). Rank correlation methods. (2d ed., rev.enl.). C. Griffin. 
+                Kopecký, M., Macek, M., & Wild, J. (2021). Topographic Wetness Index calculation guidelines based on measured 
+                soil moisture and plant species composition. Science of The Total Environment, 757, 143785. 
+                https://doi.org/10.1016/j.scitotenv.2020.143785 <br>
+                Kumar, L., & Mutanga, O. (2018). Google Earth Engine Applications Since Inception: Usage, Trends, and Potential. 
+                Remote Sensing, 10(10), 1509. https://doi.org/10.3390/rs10101509 <br>
+                Kursar, T. A., Engelbrecht, B. M. J., Burke, A., Tyree, M. T., EI Omari, B., & Giraldo, J. P. (2009). Tolerance to low 
+                leaf water status of tropical tree seedlings is related to drought performance and distribution. Functional Ecology, 
+                23(1), 93-102. https://doi.org/10.1111/j.1365-2435.2008.01483.x <br>
+                Lilliefors, H. W. (1967). On the Kolmogorov-Smirnov Test for Normality with Mean and Variance Unknown. 
+                Journal of the American Statistical Association, 62(318), 399-402. https://doi.org/10.2307/2283970 <br>
+                Linares, J. C., & Camarero, J. J. (2012a). From pattern to process: Linking intrinsic water‐use efficiency to drought
+                induced forest declin. Global Change Biology., 18(3), 1000-1015. https://doi.org/10.1111/j.13652486.2011.02566.x <br>
+                Linares, J. C., & Camarero, J. J. (2012b). Growth patterns and sensitivity to climate predict silver fir decline in the 
+                Spanish Pyrenees. European Journal of Forest Research, 131(4), 1001-1012. https://doi.org/10.1007/s10342011-0572-7 <br>
+                Linares, J. C., Camarero, J. J., & Carreira, J. A. (2009). Interacting effects of changes in climate and forest cover on 
+                mortality and growth of the southernmost European fir forests. Global Ecology and Biogeography, 18(4), 485
+                497. https://doi.org/10.1111/j.1466-8238.2009.00465.x <br>
+                López Ontiveros, A. (2003). Geografía de Andalucía. Ariel España. https://dialnet.unirioja.es/servlet/libro?codigo=691482 <br>
+                Mann, H. B. (1945). Nonparametric Tests Against Trend. Econometrica, 13(3), 245-259. 
+                https://doi.org/10.2307/1907187 <br>
+                Marañón, T., Ibáñez Moreno, B., Anaya Romero, M., & Muñoz Rojas, M. (2012). Estado y tendencia de los servicios 
+                de los ecosistemas forestales de Andalucía. https://digital.csic.es/handle/10261/47945 <br>
+                Martínez, J. D. S., Simón, V. J. G., & Jiménez, E. A. (2011). El olivar andaluz y sus transformaciones recientes. 
+                Estudios Geográficos, 72(270), 203-229. https://doi.org/10.3989/estgeogr.201109 <br>
+                Mascaro, J., Asner, G. P., Davies, S., Dehgan, A., & Saatchi, S. (2014). These are the days of lasers in the jungle. 
+                Carbon Balance and Management, 9(1), 7. https://doi.org/10.1186/s13021-014-0007-0 <br>
+                Matías, L., Castro, J., Villar-Salvador, P., Quero, J. L., & Jump, A. S. (2017). Differential impact of hotter drought 
+                on seedling performance of five ecologically distinct pine species. Plant Ecology, 218(2), 201-212. 
+                https://doi.org/10.1007/s11258-016-0677-7 <br>
+                McDowell, N. G., Coops, N. C., Beck, P. S. A., Chambers, J. Q., Gangodagamage, C., Hicke, J. A., Huang, C., Kennedy, 
+                R., Krofcheck, D. J., Litvak, M., Meddens, A. J. H., Muss, J., Negrón-Juarez, R., Peng, C., Schwantes, A. M., Swenson, 
+                J. J., Vernon, L. J., Williams, A. P., Xu, C., … Allen, C. D. (2015). Global satellite monitoring of climate-induced 
+                vegetation disturbances. Trends in Plant Science, 20(2), 114-123. https://doi.org/10.1016/j.tplants.2014.10.008 <br>
+                McDowell, N., Pockman, W. T., Allen, C. D., Breshears, D. D., Cobb, N., Kolb, T., Plaut, J., Sperry, J., West, A., 
+                Williams, D. G., & Yepez, E. A. (2008a). Mechanisms of plant survival and mortality during drought: Why do some 
+                plants while others succumb survive to drought? New Phytologist, 178(4), 719-739. https://doi.org/10.1111/j.1469-8137.2008.02436.x <br>
+                McDowell, N., Pockman, W. T., Allen, C. D., Breshears, D. D., Cobb, N., Kolb, T., Plaut, J., Sperry, J., West, A., 
+                Williams, D. G., & Yepez, E. A. (2008b). Mechanisms of plant survival and mortality during drought: Why do some 
+                plants while others succumb to drought? New Phytologist, 178(4), 719-739. https://doi.org/10.1111/j.1469-8137.2008.02436.x <br>
+                Nowak, D. J., McBride, J. R., & Beatty, R. A. (1990). Newly planted street tree growth and mortality. Journal of 
+                Arboriculture. 16(5): 124-130., 16. https://research.fs.usda.gov/treesearch/18718 <br>
+                Palomeque, F. L., & Plaza, I. (2019). Geografía de Europa: Estructuras, procesos y dinámicas territoriales. Tirant 
+                lo Blanch. https://dialnet.unirioja.es/servlet/libro?codigo=728957 <br>
+                Paruelo, J. M., & Lauenroth, W. K. (1998). Interannual Variability of NDVI and its Relationship to Climate for North 
+                American Shrublands and Grasslands. Journal of Biogeography, 25(4), 721-733. <br>
+                Pebesma, E. (2018). Simple Features for R: Standardized Support for Spatial Vector Data. The R Journal, 10(1), 439-446. <br>
+                Perring, M. P., Standish, R. J., Price, J. N., Craig, M. D., Erickson, T. E., Ruthrof, K. X., Whiteley, A. S., Valentine, L. 
+                E., & Hobbs, R. J. (2015). Advances in restoration ecology: Rising to the challenges of the coming decades. 
+                Ecosphere, 6(8), art131. https://doi.org/10.1890/ES15-00121.1  <br>
+                Salazar-Tortosa, D., Castro, J., Rubio de Casas, R., Viñegla, B., Sánchez-Cañete, E. P., & Villar-Salvador, P. (2018). 
+                Gas exchange at whole plant level shows that a less conservative water use is linked to a higher performance in three ecologically distinct pine species. Environmental Research Letters, 13(4), 045004. 
+                https://doi.org/10.1088/1748-9326/aab18f  <br>
+                Sellers, P. J., Berry, J. A., Collatz, G. J., Field, C. B., & Hall, F. G. (1992). Canopy reflectance, photosynthesis, and 
+                transpiration. III. A reanalysis using improved leaf models and a new canopy integration scheme. Remote Sensing 
+                of Environment, 42(3), 187-216. https://doi.org/10.1016/0034-4257(92)90102-P <br>
+                Sen, P. K. (1968). Estimates of the Regression Coefficient Based on Kendall’s Tau. Journal of the American 
+                Statistical Association, 63(324), 1379-1389. https://doi.org/10.1080/01621459.1968.10480934 <br>
+                Stocker, T., Intergovernmental Panel on Climate Change. Working Group I, WMO, & UNEP (Eds.). (2013). Climate 
+                change 2013: The physical science basis: Working Group I contribution to the 5th assessment report of the 
+                Intergovernmental Panel on Climate Change. Cambridge University Press.
+                https://digitallibrary.un.org/record/768431 <br>
+                Suárez-Muñoz, M., Bonet-García, F. J., Navarro-Cerrillo, R., Herrero, J., & Mina, M. (2023). Forest management 
+                scenarios drive future dynamics of Mediterranean planted pine forests under climate change. Landscape Ecology, 
+                38(8), 2069-2084. https://doi.org/10.1007/s10980-023-01678-y <br>
+                Tamiminia, H., Salehi, B., Mahdianpari, M., Quackenbush, L., Adeli, S., & Brisco, B. (2020). Google Earth Engine 
+                for geo-big data applications: A meta-analysis and systematic review. ISPRS Journal of Photogrammetry and 
+                Remote Sensing, 164, 152-170. https://doi.org/10.1016/j.isprsjprs.2020.04.001 <br>
+                Theil, H. (1992). A Rank-Invariant Method of Linear and Polynomial Regression Analysis. En B. Raj & J. Koerts 
+                (Eds.), Henri Theil’s Contributions to Economics and Econometrics: Econometric Theory and Methodology (pp. 
+                345-381). Springer Netherlands. https://doi.org/10.1007/978-94-011-2546-8_20 <br>
+                Tyree, M. T., & Zimmermann, M. H. (2002). Xylem Structure and the Ascent of Sap. Springer. 
+                https://doi.org/10.1007/978-3-662-04931-0 <br>
+                van Mantgem, P. J., Stephenson, N. L., Byrne, J. C., Daniels, L. D., Franklin, J. F., Fulé, P. Z., Harmon, M. E., Larson, 
+                A. J., Smith, J. M., Taylor, A. H., & Veblen, T. T. (2009). Widespread Increase of Tree Mortality Rates in the Western 
+                United States. Science, 323(5913), 521-524. https://doi.org/10.1126/science.1165000 <br>
+                Vanderlinden, K., Giráldez, J. V., & Van Meirvenne, M. (2005). Soil Water-Holding Capacity Assessment in Terms 
+                of the Average Annual Water Balance in Southern Spain. Vadose Zone Journal, 4(2), 317-328. 
+                https://doi.org/10.2136/vzj2004.0099 <br>
+                VIOVY, N., ARINO, O., & BELWARD, A. S. (1992). The Best Index Slope Extraction ( BISE): A method for reducing 
+                noise in NDVI time-series. International Journal of Remote Sensing, 13(8), 1585-1590. 
+                https://doi.org/10.1080/01431169208904212 <br>
+                Vizzari, M. (2022). PlanetScope, Sentinel-2, and Sentinel-1 Data Integration for Object-Based Land Cover 
+                Classification in Google Earth Engine. Remote Sensing, 14(11), 2628. https://doi.org/10.3390/rs14112628 <br>
+                Weed, A. S., Ayres, M. P., & Hicke, J. A. (2013). Consequences of climate change for biotic disturbances in North 
+                American forests. Ecological Monographs, 83(4), 441-470. https://doi.org/10.1890/13-0160.1 <br>
+                Welch, B. L. (1951). On the Comparison of Several Mean Values: An Alternative Approach. Biometrika, 38(3/4), 
+                330-336. https://doi.org/10.2307/2332579 <br>
+                Woodcock, C. E., Allen, R., Anderson, M., Belward, A., Bindschadler, R., Cohen, W., Gao, F., Goward, S. N., Helder, 
+                D., Helmer, E., Nemani, R., Oreopoulos, L., Schott, J., Thenkabail, P. S., Vermote, E. F., Vogelmann, J., Wulder, M. 
+                A., & Wynne, R. (2008). Free Access to Landsat Imagery. Science, 320(5879), 1011-1011. 
+                https://doi.org/10.1126/science.320.5879.1011a <br>
+                Wulder, M. A., Loveland, T. R., Roy, D. P., Crawford, C. J., Masek, J. G., Woodcock, C. E., Allen, R. G., Anderson, 
+                M. C., Belward, A. S., Cohen, W. B., Dwyer, J., Erb, A., Gao, F., Griffiths, P., Helder, D., Hermosilla, T., Hipple, J. D., 
+                Hostert, P., Hughes, M. J., … Zhu, Z. (2019). Current status of Landsat program, science, and applications. Remote 
+                Sensing of Environment, 225, 127-147. https://doi.org/10.1016/j.rse.2019.02.015 <br>
+                Wulder, M. A., White, J. C., Loveland, T. R., Woodcock, C. E., Belward, A. S., Cohen, W. B., Fosnight, E. A., Shaw, 
+                J., Masek, J. G., & Roy, D. P. (2016). The global Landsat archive: Status, consolidation, and direction. Remote 
+                Sensing of Environment, 185, 271-283. https://doi.org/10.1016/j.rse.2015.11.032 <br>
+                Wyckoff, P. H., & Clark, J. S. (2002). The relationship between growth and mortality for seven co-occurring tree 
+                species in the southern Appalachian Mountains. Journal of Ecology, 90(4), 604-615. 
+                https://doi.org/10.1046/j.1365-2745.2002.00691.x <br>
+            </p>
+        </div>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                // 1. Seleccionar el contenedor donde irá el índice
+                const tocContainer = document.getElementById('tabla-de-contenido');
+                if (!tocContainer) return; // Salir si el contenedor no existe
+
+                // 2. Seleccionar todos los encabezados (h1, h2, h3)
+                const headings = document.body.querySelectorAll('h1, h2, h3');
+                
+                // Crear la lista principal
+                let currentList = document.createElement('ul');
+                tocContainer.appendChild(currentList);
+
+                // Variables para gestionar la jerarquía
+                let currentH1 = null;
+                let currentH2 = null;
+
+                headings.forEach(heading => {
+                    const level = heading.tagName; // H1, H2, H3
+                    const text = heading.textContent;
+                    
+                    // Generar un ID único (necesario para el enlace ancla)
+                    const id = heading.textContent
+                                    .toLowerCase()
+                                    .trim()
+                                    .replace(/[^a-z0-9\s-]/g, '') // Eliminar caracteres especiales
+                                    .replace(/\s+/g, '-') // Reemplazar espacios por guiones
+                                    .substring(0, 50); // Limitar longitud
+                    
+                    heading.id = id; // Asignar el ID al encabezado original
+
+                    // Crear el elemento de lista (li) y el enlace (a)
+                    const listItem = document.createElement('li');
+                    const anchor = document.createElement('a');
+                    anchor.href = `#${id}`;
+                    anchor.textContent = text;
+                    listItem.appendChild(anchor);
+                    
+                    // 3. Insertar el elemento en el nivel jerárquico correcto
+
+                    if (level === 'H1') {
+                        // H1 se inserta en la lista principal
+                        currentList.appendChild(listItem);
+                        currentH1 = listItem;
+                        currentH2 = null; // Reiniciar h2 para el nuevo h1
+
+                    } else if (level === 'H2') {
+                        if (!currentH1) {
+                            // Si no hay H1 previo, lo insertamos en la lista principal
+                            currentList.appendChild(listItem);
+                            currentH2 = listItem;
+                        } else {
+                            // Si hay H1, creamos o usamos la lista de sub-elementos del H1
+                            let ulH2 = currentH1.querySelector('ul');
+                            if (!ulH2) {
+                                ulH2 = document.createElement('ul');
+                                currentH1.appendChild(ulH2);
+                            }
+                            ulH2.appendChild(listItem);
+                            currentH2 = listItem;
+                        }
+
+                    } else if (level === 'H3') {
+                        // H3 requiere que exista un H2 para anidarse
+                        if (currentH2) {
+                            let ulH3 = currentH2.querySelector('ul');
+                            if (!ulH3) {
+                                ulH3 = document.createElement('ul');
+                                currentH2.appendChild(ulH3);
+                            }
+                            ulH3.appendChild(listItem);
+                        } else {
+                            // Si no hay H2, lo insertamos en la lista principal o donde corresponda
+                            currentList.appendChild(listItem);
+                        }
+                    }
+                });
+            });
+        </script>
+    </body>
+</html>
